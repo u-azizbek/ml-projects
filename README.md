@@ -1,6 +1,21 @@
 # ML Projects
 
-A curated collection of machine learning, data analysis, and data engineering projects covering supervised learning algorithms, time series forecasting, natural language processing, exploratory data analysis, web scraping, and SQL-based data exploration.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-189FDD)
+![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-4479A1?logo=postgresql&logoColor=white)
+
+A portfolio of **14 hands-on projects** across the data science workflow: supervised learning, time-series forecasting with XGBoost, NLP spam classification, exploratory data analysis, web scraping and SQL data exploration.
+
+I built these while learning and practising machine learning and data analysis. Several follow well-known course and tutorial datasets (for example `Salary_Data.csv`, `50_Startups.csv`, the SMS Spam Collection and the PJM hourly energy data), so the focus is on clean, end-to-end implementations rather than novel datasets.
+
+| Area | Projects |
+|---|---|
+| 📈 Regression | Linear, multiple, polynomial, decision tree, SVR |
+| ⏱️ Time series | PJM energy consumption analysis and XGBoost forecasting with time-series cross-validation |
+| ✉️ NLP | Naive Bayes spam classifier and an ensemble-optimised version |
+| 🔍 Analysis & engineering | Unicorn-company EDA, Netflix data investigation, Amazon web scraper, COVID-19 SQL exploration |
 
 ---
 
@@ -203,7 +218,7 @@ Explores global COVID-19 data using SQL Server. Covers total cases vs. deaths, i
 
 1. Clone or download this repository:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/u-azizbek/ml-projects.git
    cd ml-projects
    ```
 
