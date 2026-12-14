@@ -5,6 +5,7 @@
 ![XGBoost](https://img.shields.io/badge/XGBoost-189FDD)
 ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-4479A1?logo=postgresql&logoColor=white)
+![Notebooks](https://github.com/u-azizbek/ml-projects/actions/workflows/notebooks.yml/badge.svg)
 
 A portfolio of **14 hands-on projects** across the data science workflow: supervised learning, time-series forecasting with XGBoost, NLP spam classification, exploratory data analysis, web scraping and SQL data exploration.
 
@@ -25,6 +26,7 @@ I built these while learning and practising machine learning and data analysis. 
 - [Tech Stack](#tech-stack)
 - [Project Details](#project-details)
 - [Getting Started](#getting-started)
+- [Sources and Credits](#sources-and-credits)
 - [Repository Structure](#repository-structure)
 
 ---
@@ -61,7 +63,7 @@ I built these while learning and practising machine learning and data analysis. 
 | Data Manipulation | `pandas`, `numpy` |
 | Machine Learning | `scikit-learn`, `xgboost` |
 | Visualization | `matplotlib`, `seaborn` |
-| NLP | `sklearn.feature_extraction`, `nltk` |
+| NLP | `sklearn.feature_extraction` (`CountVectorizer`) |
 | Web Scraping | `beautifulsoup4`, `requests` |
 | Notebook Environment | `Jupyter Notebook / JupyterLab` |
 
@@ -120,7 +122,7 @@ Implements SVR with feature scaling to predict position-based salaries. Highligh
 ---
 
 ### 6. PJME Time Series Analysis
-**File:** `pjme_time_series_analysis.ipynb`  
+**Folder:** `Time Series/` · `pjme_time_series_analysis.ipynb`  
 **Dataset:** `PJME_hourly.csv`
 
 Analyzes hourly energy consumption data from the PJM Interconnection (PJME region). Builds temporal features (hour, day of week, month, quarter, year) and trains an XGBoost model to forecast energy usage in megawatts.
@@ -130,7 +132,7 @@ Analyzes hourly energy consumption data from the PJM Interconnection (PJME regio
 ---
 
 ### 7. Time Series Forecasting
-**File:** `time_series_forecasting.ipynb`  
+**Folder:** `Time Series/` · `time_series_forecasting.ipynb`  
 **Dataset:** `PJME_hourly.csv`
 
 An extended and optimized version of the PJME analysis. Adds outlier detection and removal, time series cross-validation using `TimeSeriesSplit`, lag features, and rolling window statistics for improved model robustness.
@@ -140,7 +142,7 @@ An extended and optimized version of the PJME analysis. Adds outlier detection a
 ---
 
 ### 8. Spam Classifier
-**Folder:** `Spam Classifier/`  
+**Folder:** `Spam Classifier/` · `spam_naive_bayes.ipynb`  
 **Dataset:** `SMSSpamCollection`
 
 Builds an SMS spam detection pipeline from scratch using Naive Bayes. Walks through tokenization, bag-of-words vectorization, Laplace smoothing, and Bayesian inference before using scikit-learn's `MultinomialNB` for a clean implementation.
@@ -150,7 +152,7 @@ Builds an SMS spam detection pipeline from scratch using Naive Bayes. Walks thro
 ---
 
 ### 9. Optimized Spam & Ensembles
-**Folder:** `Optimized Spam/`  
+**Folder:** `Spam Classifier/` · `spam_ensembles.ipynb`  
 **Dataset:** `SMSSpamCollection`
 
 An optimized take on spam classification using ensemble methods alongside Naive Bayes. Evaluates models with accuracy, precision, recall, and F1 metrics and compares performance across classifiers.
@@ -209,30 +211,41 @@ Explores global COVID-19 data using SQL Server. Covers total cases vs. deaths, i
 
 ## Getting Started
 
-### Prerequisites
+```bash
+git clone https://github.com/u-azizbek/ml-projects.git
+cd ml-projects
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+jupyter notebook
+```
 
-- Python 3.8+
-- Jupyter Notebook or JupyterLab
+Every notebook reads its data with a path relative to its own folder, so open it from there.
 
-### Installation
+**Reproducibility.** All notebooks except the web scraper are re-executed from top to bottom with current library versions (Python 3.11, pandas 2, scikit-learn 1.x, NumPy 2, XGBoost 3), and the saved outputs come from that run. CI repeats this on every push:
 
-1. Clone or download this repository:
-   ```bash
-   git clone https://github.com/u-azizbek/ml-projects.git
-   cd ml-projects
-   ```
+```bash
+python scripts/run_notebooks.py            # run everything and save fresh outputs
+python scripts/run_notebooks.py --check    # run without writing (what CI does)
+```
 
-2. Install the required Python packages:
-   ```bash
-   pip install numpy pandas matplotlib seaborn scikit-learn xgboost beautifulsoup4 requests
-   ```
+The Amazon scraper is skipped because it requests a live product page and sends e-mail. The SQL project targets Microsoft SQL Server and the two COVID-19 workbooks in `SQL Projects/`.
 
-3. Launch Jupyter:
-   ```bash
-   jupyter notebook
-   ```
+> On macOS, XGBoost needs the OpenMP runtime: `brew install libomp`.
 
-4. Navigate to any project folder and open the `.ipynb` notebook.
+---
+
+## Sources and Credits
+
+These are learning projects. They follow course and tutorial material, and the datasets belong to their original publishers:
+
+| Project | Based on |
+|---|---|
+| Data Preprocessing, regressions, Decision Tree, SVR | Templates and datasets from the *Machine Learning A-Z* course (Kirill Eremenko, Hadelin de Ponteves, SuperDataScience) |
+| Time Series | Rob Mulla's XGBoost time-series forecasting tutorial; PJM hourly energy data ([Kaggle](https://www.kaggle.com/datasets/robikscube/hourly-energy-consumption)) |
+| Spam Classifier | Guided exercises on the [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) (Almeida & Hidalgo, UCI) |
+| Netflix investigation | DataCamp guided project *Investigating Netflix Movies and Guest Stars in The Office* |
+| Euro 2012 exercise | [guipsamora/pandas_exercises](https://github.com/guipsamora/pandas_exercises) |
+| SQL COVID-19, Amazon Web Scraper | Alex The Analyst's data-analyst portfolio project series; COVID-19 data from Our World in Data |
 
 ---
 
@@ -240,47 +253,19 @@ Explores global COVID-19 data using SQL Server. Covers total cases vs. deaths, i
 
 ```
 ml-projects/
-├── Data Preprocessing/
-│   ├── data_preprocessing.ipynb
-│   └── Data.csv
-├── Decision Tree/
-│   ├── decision_tree_regression.ipynb
-│   └── Position_Salaries.csv
-├── eda_analysis/
-│   ├── exploratory_data_analysis.ipynb
-│   └── Unicorn_Companies.csv
+├── Data Preprocessing/          data_preprocessing.ipynb · Data.csv
+├── Decision Tree/               decision_tree_regression.ipynb · Position_Salaries.csv
+├── eda_analysis/                exploratory_data_analysis.ipynb · Unicorn_Companies.csv
 ├── Investigating Netflix Movies and Guest Stars in The Office/
-│   ├── notebook.ipynb
-│   └── datasets/
-│       ├── netflix_data.csv
-│       └── color_data.csv
-├── Linear Regression/
-│   ├── Linear Regression.ipynb
-│   └── Salary_Data.csv
-├── Multiple Regression/
-│   ├── multiple_linear_regression.ipynb
-│   └── 50_Startups.csv
-├── Optimized Spam/
-│   └── Spam_&_Ensembles_Solution.ipynb
-├── Polynomial Regression/
-│   ├── polynomial_regression.ipynb
-│   ├── euro12.ipynb
-│   └── Position_Salaries.csv
-├── Spam Classifier/
-│   ├── Spam_Bayesian_Inference_.ipynb
-│   └── SMSSpamCollection
-├── SQL Projects/
-│   └── COVID Portfolio Project - Data Exploration.sql
-├── SVR/
-│   ├── support_vector_regression.ipynb
-│   └── Position_Salaries.csv
-├── Web Scraping/
-│   └── Amazon Web Scraper Project.ipynb
-├── PJME_hourly.csv
-├── pjme_time_series_analysis.ipynb
-└── time_series_forecasting.ipynb
+│                                notebook.ipynb · datasets/netflix_data.csv, color_data.csv
+├── Linear Regression/           Linear Regression.ipynb · Salary_Data.csv
+├── Multiple Regression/         multiple_linear_regression.ipynb · 50_Startups.csv
+├── Polynomial Regression/       polynomial_regression.ipynb · euro12.ipynb · Position_Salaries.csv
+├── Spam Classifier/             spam_naive_bayes.ipynb · spam_ensembles.ipynb · SMSSpamCollection
+├── SQL Projects/                COVID Portfolio Project - Data Exploration.sql · CovidDeaths.xlsx · CovidVaccinations.xlsx
+├── SVR/                         support_vector_regression.ipynb · Position_Salaries.csv
+├── Time Series/                 pjme_time_series_analysis.ipynb · time_series_forecasting.ipynb · PJME_hourly.csv
+├── Web Scraping/                Amazon Web Scraper Project.ipynb
+├── scripts/run_notebooks.py     executes every notebook (used by CI)
+└── requirements.txt
 ```
-
----
-
-*Built with Python, scikit-learn, XGBoost, and Jupyter Notebooks.*
